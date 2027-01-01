@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Dea! ✨</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background: radial-gradient(circle at top, #1E2942 0%, #111827 55%, #0B101B 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .font-serif-title { font-family: 'Playfair Display', serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+
+    /* Fireworks / Confetti Canvas */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Twinkling Stars Background */
+    .star {
+      position: fixed;
+      background: #FFFDF0;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translate(-50%, -20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      transition: all 0.3s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen px-4 py-10">
+
+  <!-- Sparkle / Fireworks Canvas -->
+  <canvas id="sparkle-canvas"></canvas>
+
+  <!-- Stars Container -->
+  <div id="stars-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="px-4 py-2 rounded-full bg-[#F6D365] text-[#111827] text-xs font-bold shadow-lg"></div>
+
+  <main class="w-full max-w-[420px] relative z-10 flex flex-col items-center">
+
+    <!-- HALAMAN 1 — PEMBUKA -->
+    <section id="screen-intro" class="screen active flex-col items-center text-center w-full">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[#FDE68A] text-xs font-bold tracking-widest uppercase mb-5">
+        <span>✨</span>
+        <span>Hello 2027</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-serif-title text-5xl sm:text-6xl font-bold text-[#FFFDF5] leading-tight tracking-tight drop-shadow-md">
+        Happy<br />
+        <span class="italic text-[#F6D365]">New Year</span>
+      </h1>
+
+      <p class="mt-4 text-sm sm:text-base text-slate-300 font-medium max-w-[290px] leading-relaxed">
+        Ada pesan singkat buat kamu sebelum mulai petualangan baru di tahun 2027.
+      </p>
+
+      <button
+        type="button"
+        onclick="openCard()"
+        class="mt-8 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#F6D365] to-[#FDA085] hover:brightness-105 active:scale-95 text-[#111827] font-bold text-sm sm:text-base shadow-[0_10px_30px_rgba(246,211,101,0.28)] transition cursor-pointer"
+      >
+        Buka Pesan Tahun Baru ✨
+      </button>
+    </section>
+
+    <!-- HALAMAN 2 — KARTU UCAPAN + WISH BOX -->
+    <section id="screen-card" class="screen flex-col items-center w-full">
+      <div class="w-full bg-[#FFFDF7] text-[#1E293B] rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.35)] border-2 border-[#FDE68A]/70 relative overflow-hidden">
+        <span class="absolute top-3.5 right-4 text-xl select-none">🥂</span>
+
+        <p class="text-[11px] font-bold tracking-widest uppercase text-[#B45309] mb-1">
+          A Little Note For You
+        </p>
+        <h2 id="greeting-title" class="font-hand text-3xl sm:text-4xl font-bold text-[#0F172A] mb-4">
+          Hai, Dea!
+        </h2>
+
+        <div id="message-body" class="space-y-3 text-sm sm:text-[0.95rem] font-medium leading-relaxed text-[#334155]"></div>
+
+        <p id="sender-sign" class="mt-5 pt-3 border-t border-dashed border-[#E2E8F0] font-hand text-2xl font-bold text-[#B45309] text-right">
+          — dari ira comel ✨
+        </p>
+      </div>
+
+      <!-- Simple Wish Box -->
+      <div class="w-full mt-5 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+        <p class="text-xs font-bold tracking-wider uppercase text-[#FDE68A] mb-2">
+          1 Harapanmu Untuk 2027
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="wish-input"
+            type="text"
+            maxlength="200"
+            placeholder="Tulis harapan kecilmu di sini..."
+            class="flex-1 px-4 py-2.5 rounded-xl bg-white/15 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-[#F6D365]"
+          />
+          <button
+            type="button"
+            onclick="sendWish()"
+            class="px-5 py-2.5 rounded-xl bg-[#F6D365] hover:bg-[#FDE047] active:scale-95 text-[#111827] font-bold text-sm transition cursor-pointer shrink-0"
+          >
+            Kirim ✨
+          </button>
+        </div>
+        <p id="wish-result" class="hidden mt-3 text-xs font-semibold text-[#FDE68A] italic"></p>
+      </div>
+
+      <!-- Message For Ira Box -->
+      <div id="message-ira-box" class="w-full mt-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 text-center">
+        <p class="text-xs font-bold tracking-wider uppercase text-[#FDE68A] mb-2">
+          Ada Pesan Untuk Ira? 💌
+        </p>
+        <textarea
+          id="ira-input"
+          rows="3"
+          maxlength="500"
+          placeholder="Tulis pesanmu untuk ira comel di tahun 2027..."
+          class="w-full px-4 py-2.5 rounded-xl bg-white/15 border border-white/20 text-white placeholder-slate-300 text-sm focus:outline-none focus:border-[#F6D365] resize-none"
+        ></textarea>
+        <button
+          type="button"
+          onclick="sendMessageToIra()"
+          class="mt-2.5 w-full py-2.5 px-4 rounded-xl bg-[#EAF7EE] hover:bg-[#D8F0DF] active:scale-95 border border-[#A3D9B1] text-[#2D6A4F] font-bold text-sm shadow transition cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Kirim ke WhatsApp Ira</span>
+          <span>💬</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 mt-5">
+        <button
+          type="button"
+          onclick="launchFireworks(80)"
+          class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white transition cursor-pointer"
+        >
+          Nyala Kembang Api 🎆
+        </button>
+        <button
+          type="button"
+          onclick="goBack()"
+          class="text-xs font-semibold text-slate-400 hover:text-white underline underline-offset-4 transition cursor-pointer"
+        >
+          Ulangi
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const CONFIG = {
+      friendName: "Dea",
+      senderName: "ira comel",
+      whatsappNumber: "6282271351758",
+      messages: [
+        "Terima kasih sudah bertahan, bertumbuh, dan jadi teman yang baik sepanjang 2026 kemarin.",
+        "Di tahun 2027 ini, semoga hal-hal baik lebih sering mampir ke hidupmu, rezekimu lancar, hatimu tenang, dan semua rencana besarmu dimudahkan.",
+        "Selamat tahun baru ya! Tetap jadi versi dirimu yang paling keren. ✨"
+      ]
+    };
+
+    let toastTimer = null;
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function initStars() {
+      const container = document.getElementById("stars-container");
+      for (let i = 0; i < 45; i++) {
+        const star = document.createElement("div");
+        star.className = "star";
+        const size = Math.random() * 2.5 + 1;
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${Math.random() * 100}vw`;
+        star.style.top = `${Math.random() * 100}vh`;
+        star.style.animationDuration = `${2 + Math.random() * 3.5}s`;
+        star.style.animationDelay = `${Math.random() * 3}s`;
+        container.appendChild(star);
+      }
+    }
+
+    function renderContent() {
+      document.getElementById("greeting-title").textContent = `Hai, ${CONFIG.friendName}!`;
+      document.getElementById("message-body").innerHTML = CONFIG.messages
+        .map((line) => `<p>${line}</p>`)
+        .join("");
+      document.getElementById("sender-sign").textContent = `— dari ${CONFIG.senderName} ✨`;
+    }
+
+    function openCard() {
+      document.getElementById("screen-intro").classList.remove("active");
+      document.getElementById("screen-card").classList.add("active");
+      launchFireworks(95);
+    }
+
+    function goBack() {
+      document.getElementById("screen-card").classList.remove("active");
+      document.getElementById("screen-intro").classList.add("active");
+    }
+
+    function sendWish() {
+      const input = document.getElementById("wish-input");
+      const result = document.getElementById("wish-result");
+      const wish = input.value.trim();
+
+      if (!wish) {
+        showToast("Tulis dulu 1 harapanmu ya ✨");
+        input.focus();
+        return;
+      }
+
+      result.textContent = `Semoga "${wish}" terkabul di tahun 2027! Aamiin 🤍`;
+      result.classList.remove("hidden");
+
+      input.value = "";
+      launchFireworks(100);
+      showToast("Harapan terkirim ke semesta! 🎆");
+    }
+
+    function sendMessageToIra() {
+      const input = document.getElementById("ira-input");
+      const msg = input.value.trim();
+
+      if (!msg) {
+        showToast("Tulis dulu pesanmu untuk Ira ya 💌");
+        input.focus();
+        return;
+      }
+
+      const cleanNumber = CONFIG.whatsappNumber.replace(/\D/g, "");
+      const waText = `Pesan dari ${CONFIG.friendName} untuk Ira:\n${msg}`;
+      window.open(`https://wa.me/${cleanNumber}?text=${encodeURIComponent(waText)}`, "_blank", "noopener,noreferrer");
+      input.value = "";
+      launchFireworks(80);
+      showToast("Membuka WhatsApp Ira... 💬");
+    }
+
+    function launchFireworks(count = 75) {
+      const canvas = document.getElementById("sparkle-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#F6D365", "#FDA085", "#FFFDF5", "#93C5FD", "#FDE68A", "#C4B5FD"];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -15 - Math.random() * 100,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2.2 + Math.random() * 3.5,
+        speedX: (Math.random() - 0.5) * 3.5,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 10
+      }));
+
+      let frame = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.speedX;
+          p.y += p.speedY;
+          p.rot += p.rotSpeed;
+          if (p.y < canvas.height + 25) alive = true;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        frame++;
+        if (alive && frame < 230) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initStars();
+      renderContent();
+    });
+  </script>
+</body>
+</html>
